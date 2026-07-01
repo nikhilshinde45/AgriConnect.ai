@@ -33,7 +33,7 @@ const cartSchema = new mongoose.Schema({
 
 },{timestamps:true});
 
-cartSchema.pre("save",function(next){
+cartSchema.pre("save",function(){
   let total = 0;
   //loop to calculate totalprice of items in the cart
   for(let i = 0 ; i < this.items.length; i++){
@@ -41,8 +41,6 @@ cartSchema.pre("save",function(next){
   }
 
   this.totalPrice = total;
-  next();
-
 });
 
 const Cart = mongoose.model("Cart",cartSchema);
