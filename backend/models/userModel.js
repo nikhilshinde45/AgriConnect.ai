@@ -41,6 +41,10 @@ const userschema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    isAvailable: {
+      type: Boolean,
+      default: true, // delivery boy is free by default
+    },
   },
   { timestamps: true },
 );
