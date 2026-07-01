@@ -83,6 +83,20 @@ const orderSchema = new mongoose.Schema(
       ref: "User", // this is for the delivery boy who is delivering this order
       default: null,
     },
+    deliveryOTP: {
+      code: {
+        type: String,
+        default: null,
+      },
+      expiresAt: {
+        type: Date,
+        default: null,
+      },
+      verified: {
+        type: Boolean,
+        default: false,
+      },
+    },
   },
   { timestamps: true },
 );
