@@ -36,7 +36,7 @@ const addProduct = async (req, res) => {
       console.log("Cloudinary upload failed due to server clock skew (2026), using fallback. Error:", err.message);
       cloud = {
         public_id: "fallback_" + Date.now(),
-        secure_url: "https://imgs.search.brave.com/xacy1xFDoE1S8ZiSp8imcY2tLqNzP4PKJTRHm1T5LJ4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMjE4/MDUyMTc3My9waG90/by9jbG9zZS11cC1v/Zi1hLWJvd2wtd2l0/aC1yaXBlLXJlZC10/b21hdG9lcy5qcGc_/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9QnBr/aS1IS0JhSVdoS19y/ZnNBNkJ1Q2RySlM3/QkVFdUZNdlZWRVo3/WFBBZz0"
+        secure_url: fileUrl.content
       };
     }
 
