@@ -78,6 +78,24 @@ const orderSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    razorpayOrderId: {
+      type: String,
+      default: null,
+    },
+    razorpayPaymentId: {
+      type: String,
+      default: null,
+    },
+    razorpaySignature: {
+      type: String,
+      default: null,
+    },
+    paymentVerified: {
+      type: Boolean,
+      default: false,
+    },
+
+
     deliveryBoyId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User", // this is for the delivery boy who is delivering this order
