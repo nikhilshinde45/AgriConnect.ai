@@ -19,6 +19,7 @@ const {
   verifyDeliveryOTP,
   getDeliveryStats,
   getDeliveryStatsByCity,
+  addDeliveryBoy,
 } = require("../controllers/adminControllers");
 
 const router = express.Router();
@@ -38,6 +39,7 @@ router.put("/verify-delivery/:userId", isAuth, verifyDelivery);
 router.get("/orders", isAuth, getAllOrders);
 router.post("/orders-by-city", isAuth, getOrdersByCity);
 router.get("/delivery-boys", isAuth, getAllDeliveryBoys);
+router.post("/add-delivery-boy", isAuth, addDeliveryBoy);
 router.post("/delivery-boys-by-city", isAuth, getDeliveryBoysByCity);
 router.post("/assign-delivery", isAuth, assignDeliveryBoy);
 router.get("/assigned-deliveries/:deliveryBoyId", isAuth, getAssignedDeliveries);
