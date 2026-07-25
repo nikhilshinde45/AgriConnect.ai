@@ -488,7 +488,7 @@ const assignDeliveryBoy = async (req, res) => {
       console.log(`OTP stored in Redis for order ${orderId}`);
     } catch (redisError) {
       console.error("Redis OTP storage failed:", redisError);
-      // Fallback: still continue, OTP verification will fail gracefully
+      
     }
 
     // Step 5: Send OTP to customer via email
@@ -962,6 +962,52 @@ const getDeliveryStatsByCity = async (req, res) => {
   }
 };
 
+const addDeliveryBoy = async (req, res) => {
+  try {
+    const { name, email, mobileNo, password, location } = req.body;
+    if (!name || !email || !mobileNo || !password || !location) {
+      return res.status(400).json({ success: false, message: "All fields are required" });
+    }
+
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(400).json({ success: false, message: "Email already exists" });
+    }
+    
+    const existingMobile = await User.findOne({ mobileNo });
+    if (existingMobile) {
+      return res.status(400).json({ success: false, message: "Mobile number already exists" });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    const deliveryBoy = await User.create({
+      name,
+      email,
+      mobileNo,
+      password: hashedPassword,
+      role: "delivery boy",
+      location,
+      isVerifiedByAdmin: true,
+      isAvailable: true,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Delivery boy added successfully",
+      deliveryBoy,
+    });
+  } catch (error) {
+    console.error("Add Delivery Boy Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to add delivery boy",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   defaultAdmin,
   adminLogin,
@@ -982,4 +1028,5 @@ module.exports = {
   verifyDeliveryOTP,
   getDeliveryStats,
   getDeliveryStatsByCity,
+  addDeliveryBoy,
 };
