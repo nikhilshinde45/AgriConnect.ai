@@ -17,7 +17,8 @@ const getLocationCoordinates = async (address) => {
       },
     );
     if (!response.data || response.data.length === 0) {
-      throw new Error("Location ont found");
+      console.log(`Location not found for address: ${address}, using default Pune coordinates`);
+      return { latitude: 18.5204, longitude: 73.8567 };
     }
     return {
       latitude: Number(response.data[0].lat),
@@ -25,7 +26,8 @@ const getLocationCoordinates = async (address) => {
     };
   } catch (error) {
     console.error("Location Coordinates Error: ", error.message);
-    throw new Error("Failed to retrieve location coordinates");
+    console.log("Using default Pune coordinates due to error");
+    return { latitude: 18.5204, longitude: 73.8567 };
   }
 };
 
