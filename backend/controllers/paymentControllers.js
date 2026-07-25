@@ -45,7 +45,7 @@ const createRazorpayOrder = async (req, res) => {
     const razorpayOrderOptions = {
       amount: Math.round(order.totalPrice * 100),
       currency: "INR",
-      receipt: `Agriconnect_order_${orderId}`,
+      receipt: `order_${orderId}`,
       notes: {
         orderId: orderId.toString(),
         userId: order.userId.toString(),
