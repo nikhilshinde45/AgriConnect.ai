@@ -8,7 +8,7 @@ const cookieParser = require("cookie-parser");
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://agri-connect-rho-six.vercel.app"
+    "https://agriconnect-one-ecru.vercel.app"
   ],
   credentials: true
 }));
