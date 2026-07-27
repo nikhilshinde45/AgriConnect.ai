@@ -6,7 +6,10 @@ const app = express();
 const cookieParser = require("cookie-parser");
 
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: [
+    "http://localhost:5173",
+    "https://agri-connect-rho-six.vercel.app"
+  ],
   credentials: true
 }));
 const connecToDB = require("./configs/dbconfig");
