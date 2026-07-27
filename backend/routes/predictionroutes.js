@@ -13,10 +13,17 @@ router.post("/predict-price", async (req, res) => {
             status: "success",
             data: response.data
         });
-    } catch (error) {
-        console.error("Error connecting to ML service:", error.message);
-        res.status(500).json({ error: "Failed to connect to ML service", details: error.message });
-    }
+   } catch (error) {
+    console.error("Status:", error.response?.status);
+    console.error("Data:", error.response?.data);
+    console.error("Message:", error.message);
+
+    res.status(500).json({
+        error: error.message,
+        status: error.response?.status,
+        details: error.response?.data
+    });
+}
 });
 
 router.post("/predict-demand", async (req, res) => {
@@ -27,9 +34,16 @@ router.post("/predict-demand", async (req, res) => {
             data: response.data
         });
     } catch (error) {
-        console.error("Error connecting to ML service:", error.message);
-        res.status(500).json({ error: "Failed to connect to ML service", details: error.message });
-    }
+    console.error("Status:", error.response?.status);
+    console.error("Data:", error.response?.data);
+    console.error("Message:", error.message);
+
+    res.status(500).json({
+        error: error.message,
+        status: error.response?.status,
+        details: error.response?.data
+    });
+}
 });
 
 module.exports = router;
