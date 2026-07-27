@@ -2,7 +2,7 @@ const express = require("express");
 const axios = require("axios");
 const router = express.Router();
 
-const ML_SERVICE_URL = "http://localhost:5001";
+const ML_SERVICE_URL = process.env.ML_SERVICE_URL || "http://localhost:5001";
 
 router.post("/predict-price", async (req, res) => {
     try {
