@@ -9,6 +9,10 @@ import { formatCurrency } from '../../utils/formatters';
 const ProductCard = ({ product, onAddToCart, showAddButton = true, index = 0 }) => {
   const discounted =
     product.discount && product.quantityForDiscount && product.discountPercentage;
+  
+  const displayWeight = product.weight?.match(/^[0-9.]+$/) 
+    ? `${product.weight} ${product.quantityUnit || 'kg'}`
+    : product.weight;
 
   return (
     <motion.div
@@ -46,7 +50,7 @@ const ProductCard = ({ product, onAddToCart, showAddButton = true, index = 0 }) 
           <div className="mt-auto pt-4 flex items-center justify-between">
             <div>
               <span className="text-lg font-bold text-primary-600">{formatCurrency(product.price)}</span>
-              <span className="text-xs text-muted ml-1">/ {product.weight}</span>
+              <span className="text-xs text-muted ml-1">/ {displayWeight}</span>
             </div>
             {showAddButton && onAddToCart && (
               <Button

@@ -53,6 +53,10 @@ const ProductDetails = () => {
     await addToCart(product._id, qty, product.price);
   };
 
+  const displayWeight = product.weight?.match(/^[0-9.]+$/) 
+    ? `${product.weight} ${product.quantityUnit || 'kg'}`
+    : product.weight;
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <Link to="/products" className="inline-flex items-center gap-1 text-sm text-muted hover:text-primary-600 font-medium mb-6 transition-colors">
@@ -77,7 +81,7 @@ const ProductDetails = () => {
           <p className="text-muted mt-1 text-sm font-medium">Sold by {product.owner?.name || 'Local Farmer'}</p>
           <p className="text-3xl font-black text-primary-600 mt-6">
             {formatCurrency(product.price)}
-            <span className="text-sm text-muted font-medium ml-2">/ {product.weight}</span>
+            <span className="text-sm text-muted font-medium ml-2">/ {displayWeight}</span>
           </p>
           {product.notes && <p className="text-muted mt-4 leading-relaxed text-base">{product.notes}</p>}
           <Card className="mt-6 space-y-2.5 bg-surface-raised border-border shadow-sm p-5">
