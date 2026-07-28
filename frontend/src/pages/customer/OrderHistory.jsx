@@ -15,7 +15,7 @@ const OrderHistory = () => {
   useEffect(() => {
     getAllOrders()
       .then((res) => setOrders(res.data.orders || []))
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoading(false));
   }, []);
 
@@ -31,9 +31,16 @@ const OrderHistory = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {orders.map((order) => (
             <OrderCard key={order._id} order={order} actions={
-              order.paymentStatus === 'PENDING' && (
-                <Link to="/customer/checkout"><Button size="sm" variant="outline">Pay Now</Button></Link>
-              )
+              <div className="flex gap-2">
+                {order.paymentStatus === 'PENDING' && (
+                  <Link to="/customer/checkout"><Button size="sm" variant="outline">Pay Now</Button></Link>
+                )}
+                {order.paymentStatus === 'COMPLETED' && (
+                  <Link to="/customer/order-success" state={{ orderId: order._id }}>
+                    <Button size="sm" variant="outline">View Receipt</Button>
+                  </Link>
+                )}
+              </div>
             } />
           ))}
         </div>
