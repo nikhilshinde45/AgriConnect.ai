@@ -494,8 +494,8 @@ const assignDeliveryBoy = async (req, res) => {
     // Step 5: Send OTP to customer via email
     const transporter = nodemailer.createTransport({
       host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
+      port: 587,
+      secure: false,
       auth: {
         user: process.env.MY_GMAIL,
         pass: process.env.MY_PASS,
