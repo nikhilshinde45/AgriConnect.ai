@@ -12,6 +12,7 @@ const {
   getDetailsAll,
   deleteExpiredProducts,
   updatePaymentStatus,
+  getOrderReceipt,
 } = require("../controllers/customerControllers");
 
 const router = express.Router();
@@ -34,5 +35,6 @@ router.post("/order", isAuth, saveOrder);
 router.get("/order/latest", isAuth, getDetails);
 router.get("/orders", isAuth, getDetailsAll);
 router.put("/order/payment/:orderId", isAuth, updatePaymentStatus);
+router.get("/order/:orderId/receipt", isAuth, getOrderReceipt);
 
 module.exports = router;

@@ -475,6 +475,60 @@ const updatePaymentStatus = async (req, res) => {
     });
   }
 };
+const getOrderReceipt = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const userId = req.user.id;
+
+    const order = await orderDetails
+      .findOne({ _id: orderId, userId })
+      .populate("cartItems.productId", "name price image owner")
+      .populate("userId", "name email mobileNo");
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      receipt: {
+        orderId: order._id,
+        orderDate: order.createdAt,
+        customer: {
+          name: order.userId?.name,
+          email: order.userId?.email,
+          mobile: order.userId?.mobileNo,
+        },
+        items: order.cartItems.map((item) => ({
+          name: item.productId?.name || "Product",
+          image: item.productId?.image,
+          quantity: item.quantity,
+          unitPrice: item.price,
+          total: item.price * item.quantity,
+        })),
+        subTotal: order.subTotal,
+        deliveryFee: order.deliveryFee,
+        totalPrice: order.totalPrice,
+        sourceAddress: "AgriConnect Hub, Sinhagad Road, Pune, Maharashtra",
+        destinationAddress: order.location?.address,
+        paymentStatus: order.paymentStatus,
+        paymentMethod: order.paymentMethod,
+        deliveryStatus: order.deliveryStatus,
+        razorpayPaymentId: order.razorpayPaymentId,
+      },
+    });
+  } catch (error) {
+    console.error("Get Order Receipt Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch receipt",
+      error: error.message,
+    });
+  }
+};
 module.exports = {
   addCart,
   getCart,
@@ -486,6 +540,6 @@ module.exports = {
   getDetails,
   getDetailsAll,
   deleteExpiredProducts,
-  updatePaymentStatus
-
+  updatePaymentStatus,
+  getOrderReceipt,
 };
