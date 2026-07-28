@@ -50,10 +50,10 @@ const MLPredictions = () => {
       const coords = CITY_COORDS[formData.city];
       const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&daily=temperature_2m_max,precipitation_sum&timezone=auto`);
       const data = await response.json();
-      
+
       const temp = data.daily?.temperature_2m_max?.[0] || 30;
       const rain = data.daily?.precipitation_sum?.[0] || 0;
-      
+
       setFormData(prev => ({
         ...prev,
         temperature: temp,
@@ -77,17 +77,15 @@ const MLPredictions = () => {
         city: formData.city,
         temperature: parseFloat(formData.temperature),
         rainfall: parseFloat(formData.rainfall),
-        "market demand": parseFloat(formData.market_demand), 
+        "market demand": parseFloat(formData.market_demand),
         "seasonal factor": parseFloat(formData.seasonal_factor),
         "fuel price": parseFloat(formData.fuel_price),
         "day of week": formData.day_of_week,
         date: formData.date
       };
 
-      const [priceRes, demandRes] = await Promise.all([
-        predictPrice(payload),
-        predictDemand(payload)
-      ]);
+      const priceRes = await predictPrice(payload);
+      const demandRes = await predictDemand(payload);
 
       setResults({
         price: priceRes.data.data,
@@ -111,7 +109,7 @@ const MLPredictions = () => {
 
   const generateAdvice = () => {
     if (!results) return "";
-    
+
     if (expectedProfit < 0) {
       return `⚠️ The current market conditions might lead to a loss of ₹${Math.abs(expectedProfit).toFixed(2)}. Consider holding your stock if it's non-perishable, or finding a closer market to reduce transport costs.`;
     }
@@ -123,8 +121,8 @@ const MLPredictions = () => {
 
   return (
     <div className="max-w-5xl mx-auto pb-12">
-      <PageHeader 
-        title="AI Market Insights" 
+      <PageHeader
+        title="AI Market Insights"
         subtitle="Predict optimal pricing and market demand for your crops using advanced machine learning."
       />
 
@@ -162,10 +160,10 @@ const MLPredictions = () => {
                 <span className="text-sm font-medium text-foreground block mb-1">Weather Data</span>
                 <p className="text-xs text-muted">Auto-fill based on city</p>
               </div>
-              <Button 
-                type="button" 
-                variant="outline" 
-                size="sm" 
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
                 onClick={fetchWeather}
                 loading={fetchingWeather}
                 className="flex items-center gap-2"
@@ -217,7 +215,7 @@ const MLPredictions = () => {
                 required
               />
             </div>
-            
+
             <Select
               label="Day of Week"
               name="day_of_week"
@@ -238,7 +236,7 @@ const MLPredictions = () => {
 
             <div className="pt-4 mt-4 border-t border-border">
               <h3 className="text-sm font-medium text-foreground mb-3 flex items-center gap-2">
-                <Calculator size={16} className="text-primary"/> Financial Estimator
+                <Calculator size={16} className="text-primary" /> Financial Estimator
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 <Input
@@ -260,10 +258,10 @@ const MLPredictions = () => {
               </div>
             </div>
 
-            <Button 
-              type="submit" 
-              fullWidth 
-              size="lg" 
+            <Button
+              type="submit"
+              fullWidth
+              size="lg"
               loading={loading}
               className="mt-6"
             >
@@ -307,14 +305,14 @@ const MLPredictions = () => {
                     </div>
                     <h3 className="text-xl font-bold text-foreground">Price Forecast</h3>
                   </div>
-                  
+
                   <div className="flex-1 relative z-10">
                     <div className="text-sm font-medium text-muted uppercase tracking-wider mb-2">Optimal Selling Price</div>
                     <div className="text-5xl font-black text-emerald-600 dark:text-emerald-400 mb-6">
                       ₹{predictedPrice.toFixed(2)}
                       <span className="text-lg font-medium text-muted ml-2">/ kg</span>
                     </div>
-                    
+
                     <div className="space-y-3 bg-background/50 rounded-xl p-4 border border-border">
                       <div className="flex justify-between items-center">
                         <span className="text-muted">Minimum Expected</span>
@@ -340,14 +338,14 @@ const MLPredictions = () => {
                     </div>
                     <h3 className="text-xl font-bold text-foreground">Market Demand</h3>
                   </div>
-                  
+
                   <div className="flex-1 relative z-10">
                     <div className="text-sm font-medium text-muted uppercase tracking-wider mb-2">Estimated Buyers</div>
                     <div className="text-5xl font-black text-blue-600 dark:text-blue-400 mb-6">
                       {Math.round(results.demand.predicted_demand || 0).toLocaleString()}
                       <span className="text-lg font-medium text-muted ml-2">kg</span>
                     </div>
-                    
+
                     <div className="space-y-3 bg-background/50 rounded-xl p-4 border border-border">
                       <div className="flex justify-between items-center">
                         <span className="text-muted">Minimum Volume</span>
@@ -367,16 +365,16 @@ const MLPredictions = () => {
               <div className="grid sm:grid-cols-2 gap-6 flex-1">
                 <div className="bg-surface border border-border rounded-2xl p-6">
                   <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-                    <Calculator size={20} className="text-primary"/> Financial Projections
+                    <Calculator size={20} className="text-primary" /> Financial Projections
                   </h3>
                   <div className="space-y-4">
                     <div className="flex justify-between items-center p-3 bg-background/50 rounded-xl border border-border">
                       <span className="text-muted font-medium">Expected Revenue</span>
-                      <span className="font-bold text-foreground text-lg">₹{totalRevenue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                      <span className="font-bold text-foreground text-lg">₹{totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
                     <div className={`flex justify-between items-center p-3 rounded-xl border ${expectedProfit >= 0 ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-red-500/10 border-red-500/20 text-red-600 dark:text-red-400'}`}>
                       <span className="font-medium">Estimated Profit</span>
-                      <span className="font-bold text-xl">₹{expectedProfit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                      <span className="font-bold text-xl">₹{expectedProfit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </div>
                   </div>
                 </div>
