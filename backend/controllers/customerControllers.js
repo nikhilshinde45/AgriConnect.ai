@@ -475,6 +475,44 @@ const updatePaymentStatus = async (req, res) => {
     });
   }
 };
+const calculateDelivery = async (req, res) => {
+  try {
+    const { locationAddress } = req.body;
+    if (!locationAddress) {
+      return res.status(400).json({
+        success: false,
+        message: "Location address is required",
+      });
+    }
+
+    const { latitude, longitude } =
+      await getLocationCoordinates(locationAddress);
+
+    const { distanceInKm, durationInMinutes } = await getRoadDistance(
+      latitude,
+      longitude,
+      HUB_LOCATION.latitude,
+      HUB_LOCATION.longitude,
+    );
+
+    const deliveryFee = calculateDeliveryFee(distanceInKm);
+
+    return res.status(200).json({
+      success: true,
+      deliveryFee,
+      distanceInKm,
+      durationInMinutes,
+    });
+  } catch (error) {
+    console.error("Calculate Delivery Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to calculate delivery fee",
+      error: error.message,
+    });
+  }
+};
+
 const getOrderReceipt = async (req, res) => {
   try {
     const { orderId } = req.params;
@@ -541,5 +579,6 @@ module.exports = {
   getDetailsAll,
   deleteExpiredProducts,
   updatePaymentStatus,
+  calculateDelivery,
   getOrderReceipt,
 };

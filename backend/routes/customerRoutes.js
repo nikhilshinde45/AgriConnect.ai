@@ -12,6 +12,7 @@ const {
   getDetailsAll,
   deleteExpiredProducts,
   updatePaymentStatus,
+  calculateDelivery,
   getOrderReceipt,
 } = require("../controllers/customerControllers");
 
@@ -31,6 +32,7 @@ router.put("/location", isAuth, updateLocation);
 router.get("/location", isAuth, getLocation);
 
 //Orders
+router.post("/order/calculate-delivery", isAuth, calculateDelivery);
 router.post("/order", isAuth, saveOrder);
 router.get("/order/latest", isAuth, getDetails);
 router.get("/orders", isAuth, getDetailsAll);
