@@ -14,6 +14,7 @@ export const updateLocation = (data) => API.put('/customer/location', data);
 export const getLocation = () => API.get('/customer/location');
 
 // Orders
+export const calculateDelivery = (data) => API.post('/customer/order/calculate-delivery', data);
 export const saveOrder = (data) => API.post('/customer/order', data);
 export const getLatestOrder = () => API.get('/customer/order/latest');
 export const getAllOrders = () => API.get('/customer/orders');
