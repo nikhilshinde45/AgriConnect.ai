@@ -488,12 +488,13 @@ const assignDeliveryBoy = async (req, res) => {
       console.log(`OTP stored in Redis for order ${orderId}`);
     } catch (redisError) {
       console.error("Redis OTP storage failed:", redisError);
-      
+
     }
 
     // Step 5: Send OTP to customer via email
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.gmail.com",
+      port: 465,
       secure: true,
       auth: {
         user: process.env.MY_GMAIL,
@@ -973,7 +974,7 @@ const addDeliveryBoy = async (req, res) => {
     if (existingUser) {
       return res.status(400).json({ success: false, message: "Email already exists" });
     }
-    
+
     const existingMobile = await User.findOne({ mobileNo });
     if (existingMobile) {
       return res.status(400).json({ success: false, message: "Mobile number already exists" });
