@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np 
 from flask_cors import CORS
 from datetime import datetime
+import os
 
 model, model_features = joblib.load("models/vegetable_price_predictor.pkl")
 demand_model, demand_model_features = joblib.load("models/vegetable_demand_predictor.pkl")
@@ -109,9 +110,9 @@ def predict_demand():
 
 
 if __name__ == "__main__":
-    print("Starting ML API Server on port 5001...")
-    # Start the server on port 5001 so it doesn't conflict with Node.js on 5000
-    app.run(debug=True, port=5001)
+    print("Starting ML API Server...")
+    port = int(os.environ.get("PORT", 5001))
+    app.run(host="0.0.0.0", port=port)
 
 
 
