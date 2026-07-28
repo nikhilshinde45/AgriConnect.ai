@@ -19,3 +19,5 @@ export const getLatestOrder = () => API.get('/customer/order/latest');
 export const getAllOrders = () => API.get('/customer/orders');
 export const updatePaymentStatus = (orderId, data) =>
   API.put(`/customer/order/payment/${orderId}`, data);
+export const getOrderReceipt = (orderId) =>
+  API.get(`/customer/order/${orderId}/receipt`);
