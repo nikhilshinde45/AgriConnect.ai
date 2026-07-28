@@ -53,8 +53,7 @@ AgriConnect is an AI-powered agricultural marketplace that helps farmers and con
 * React.js
 * Vite
 * Tailwind CSS
-* Framer Motion (for animations)
-* Context API (State Management)
+
 
 **Machine Learning Service:**
 * Python
@@ -183,8 +182,14 @@ Start the frontend development server:
 npm run dev
 ```
 
-## 🤝 Contributing
-Contributions are welcome! Please feel free to submit a Pull Request.
+## 👨‍💻 Author
 
-## 📝 License
-This project is licensed under the MIT License.
+Developed by **Nikhil Shinde**
+
+If you have any questions, suggestions, or feedback regarding this project, feel free to open an issue on GitHub or contact me directly.
+
+**Email:** nikhilshinde451807@gmail.com
+
+**GitHub:** https://github.com/nikhilshinde45
+
+
