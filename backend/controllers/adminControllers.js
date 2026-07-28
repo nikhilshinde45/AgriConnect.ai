@@ -1,7 +1,7 @@
 const dotenv = require("dotenv");
 dotenv.config();
 const bcrypt = require("bcrypt");
-const nodemailer = require("nodemailer");
+const sgMail = require("@sendgrid/mail");
 const { Admin } = require("../models/adminModel");
 const generateToken = require("../middlewares/generateToken");
 const { User } = require("../models/userModel");
@@ -492,25 +492,19 @@ const assignDeliveryBoy = async (req, res) => {
     }
 
     // Step 5: Send OTP to customer via email
-    const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 587,
-      secure: false,
-      auth: {
-        user: process.env.MY_GMAIL,
-        pass: process.env.MY_PASS,
-      },
-    });
+    sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
     try {
-      await transporter.sendMail({
-        from: process.env.MY_GMAIL,
+      const msg = {
         to: order.userId.email,
+        from: process.env.MY_GMAIL, // Must be verified in SendGrid
         subject: "AgriConnect - Your Delivery OTP",
         text: `Your delivery verification OTP is: ${otp}. Please share this with the delivery boy to confirm your delivery. This OTP is valid for 30 minutes.`,
-      });
+      };
+      await sgMail.send(msg);
     } catch (emailError) {
       console.error("Email sending failed:", emailError);
+      if (emailError.response) console.error(emailError.response.body);
       // Order is still assigned even if email fails
     }
 
